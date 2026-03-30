@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="stylesheet" href="/css/memo.css">
+		<link rel="stylesheet" href="/css/pc.css">
+		<link rel="stylesheet" href="/css/sp.css">
+		<title>show</title>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header th:replace="~{layout/header :: header}"></header>
+			<main class="main">
+				<div th:replace="~{layout/sidebar :: sidebar}"></div>
+				<div class="mainContent">
+					<div class="contentHead">
+						<div class="content">
+							<h1 class="mainTitle" th:text="${note.title}">タイトル</h1>
+							<ul class="showLists">
+								<li class="showList showUser" th:text="${note.user.name}">ユーザー名</li>
+								<li class="showList showCategory" th:text="${note.category.name}">カテゴリー</li>
+								<li class="showList showDate" th:text="${#temporals.format(note.createdAt, 'yyyy/MM/dd')}">日にち</li>
+							</ul>
+						</div>
+						<a th:href="@{/edit/{id}(id=${note.id})}"><button class="editPageButton" type="submit">編集</button></a>
+					</div>
+					<div class="showText">
+						<div class="inputText" th:text="${note.content}"></div>
+					</div>
+					<form class="deleteForm" th:action="@{/delete/{id}(id=${note.id})}" method="post">
+						<button class="deleteButton" type="submit">このメモを削除する</button>
+						<p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+					</form>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>

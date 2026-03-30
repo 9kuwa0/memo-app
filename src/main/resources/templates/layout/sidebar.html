@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="../css/memo.css">
+		<title>Insert sidetitle here</title>
+	</head>
+	<body>
+		<div th:fragment="sidebar" class="sideMain">
+			<div class="sideInner">
+				<a th:href="@{/create}"><button class="createPageButton" type="submit">新規追加</button></a>
+			</div>
+			<ul class="sideLists")>
+				<li class="sideList" th:text="'ユーザー名：' + ${loginUser.name} + ' 様'">ユーザー名</li>
+				<li class="sideList"><a th:href="@{/home}">一覧</a></li>
+				<li class="sideList"><a href="#">ユーザー登録</a></li>
+			</ul>
+			<p class="copyRight">©2024</p>
+		</div>
+	</body>
+</html>

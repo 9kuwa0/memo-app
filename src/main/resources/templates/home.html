@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="stylesheet" href="/css/memo.css">
+		<link rel="stylesheet" href="/css/pc.css">
+		<link rel="stylesheet" href="/css/sp.css">
+		<title>home</title>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header th:replace="~{layout/header :: header}"></header>
+			<main class="main">
+				<div th:replace="~{layout/sidebar :: sidebar}"></div>
+				<div class="mainContent">
+					<div class="contentHead">
+						<h1 class="mainTitle">一覧</h1>
+					</div>
+					<div class="contentLists">
+						<!--ここから繰り返し-->
+						<div class="contentList" th:each="note : ${notes}">
+							<div class="content">
+								<a th:href="@{/show/{id}(id=${note.id})}"><div class="contentTitle" th:text="${note.title}">タイトル</div>
+								<div class="contentText" th:text="${note.content}">本文</div></a>
+							</div>
+							<div class="subContent">
+								<div class="contentDate" th:text="${#temporals.format(note.createdAt, 'yyyy/MM/dd')}">日にち</div>
+								<div class="contentCategory" th:text="${note.category.name}">カテゴリー</div>
+							</div>
+						</div>
+						<!--ここまで繰り返し-->
+					</div>
+				</div>
+			</main>	
+		</div>
+	</body>
+</html>

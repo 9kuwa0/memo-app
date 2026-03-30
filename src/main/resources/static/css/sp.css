@@ -1,0 +1,90 @@
+/* sp用スタイル */
+@media screen and (max-width: 768px) {
+
+	.wrapper{
+		width: 100vw;
+		max-width: 768px;
+	}
+
+/* --------------ヘッダー-------------- */
+
+	header{
+		height: 70px;
+	}
+
+	.headerText{
+		height: 30px;
+		width: 70px;
+		font-size: 20px;
+		margin-left: 10px;
+	}
+
+/* --------------サイドバー--------------------- */
+
+	.sideMain{
+		min-height: 320px;
+		padding: 30px 20px 20px;
+	}
+
+/* -----------共通---------------------- */
+
+	main{
+		flex-direction: column-reverse;
+	}
+
+/* ---------新規登録　ログイン------------ */
+
+
+
+/* ------------------home------------------ */
+
+	.mainContent{
+		padding: 10px;
+	}
+	
+	.contentLists{
+		margin-top: 15px;
+	}
+	
+	.contentList{
+		flex-direction: column;
+	}
+	
+	/*	.content{
+		}
+	*/
+	/*	.contentTitle{
+		}
+	*/
+	
+	.contentText{
+		font-size: 12px;
+		margin-top: 2px;
+	}
+	
+	.contentDate{
+		font-size: 10px;
+	}
+
+	.contentCategory{
+		font-size: 10px;
+		margin-left: 10px;
+	}
+	
+	.subContent{
+		display: flex;
+		justify-content: end;
+	}
+
+	.contentCategory{
+		margin-left: 10px;
+	}
+	
+/* ----------show------------------------------- */
+
+
+
+
+
+
+}

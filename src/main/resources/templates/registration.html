@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="stylesheet" href="/css/memo.css">
+		<link rel="stylesheet" href="/css/pc.css">
+		<link rel="stylesheet" href="/css/sp.css">
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!--		<script src="/js/toDoLists.js"></script>-->
+		<title>registration</title>
+	</head>
+	<body>
+		<div class="registrationWrapper">
+			<header th:replace="~{layout/header :: header}"></header>
+			<div class="registrationMain">
+				<form class="loginForm" th:action="@{/registration}" th:object="${user}" method="post">
+					<div class="registrationTitle">アカウント登録</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">氏名</label>
+						<input type="text" placeholder="氏名" th:field="*{name}">
+					</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">メールアドレス</label>
+						<input type="text" placeholder="email" th:field="*{email}">
+					</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">パスワード</label>
+						<input type="password" placeholder="password" th:field="*{password}">
+					</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">パスワード確認用</label>
+						<input type="password" placeholder="確認用password" th:field="*{passwordConfirmation}">
+					</div>
+					<button class="registrationButton" type="submit">新規登録</button>
+					<a class="toRegistration" th:href="@{/login}">ログイン画面へ戻る</a>
+					<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+					<div th:if="${errorMessage}" class="errorMessage">
+					    <p th:text="${errorMessage}"></p>
+					</div>
+				</form>
+			</div>
+			<footer></footer>
+		</div>
+	</body>
+</html>

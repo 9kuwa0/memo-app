@@ -1,0 +1,82 @@
+/* pc用スタイル */
+@media screen and (min-width: 769px) {
+
+	.wrapper{
+		width: 100vw;
+	}
+
+/* --------------ヘッダー-------------- */
+
+	header{
+		height: 100px;
+	}
+
+	.headerText{
+		height: 45px;
+		width: 90px;
+		font-size: 30px;
+		margin-left: 25px;
+	}
+
+/* --------------サイドバー--------------------- */
+
+	.sideMain{
+		width: 240px;
+		padding: 30px 20px;
+	}
+	
+/* -----------共通---------------------- */
+
+	main{
+		height: 100vh;
+	}
+
+/* ---------新規登録　ログイン------------ */
+
+.registrationWrapper{
+	min-height: calc(100vh - 100px);
+}
+
+/* ------------------home------------------ */
+
+	.mainContent{
+		width: calc(100% - 240px);
+		padding: 30px 30px 0;
+	}
+
+	.contentLists{
+		margin-top: 25px;
+	}
+	
+	.contentList{
+		display: flex;
+		justify-content: space-between;
+	}
+	
+	.content{
+		width: calc(100% - 120px);
+	}
+	
+/*	.contentTitle{*/
+/*	}*/
+
+	.contentText{
+		font-size: 14px;
+		margin-top: 12px;
+	}
+	
+	.contentDate{
+		font-size: 12px;
+	}
+	
+	.contentCategory{
+		font-size: 14px;
+		margin-top: 12px;
+	}
+	
+	.subContent{
+		width: 120px;
+		text-align: right;
+		margin-left: 20px;
+	}
+}

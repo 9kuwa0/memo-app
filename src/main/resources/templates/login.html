@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<link rel="stylesheet" href="/css/memo.css">
+		<link rel="stylesheet" href="/css/pc.css">
+		<link rel="stylesheet" href="/css/sp.css">
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!--		<script src="/js/toDoLists.js"></script>-->
+		<title>login</title>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header th:replace="~{layout/header :: header}"></header>
+			<div class="registrationMain">
+				<form class="loginForm" th:object="${user}" th:action="@{/login}" method="post">
+					<div class="registrationTitle">ログイン</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">メールアドレス</label>
+						<input type="text" placeholder="email" th:field="*{email}">
+					</div>
+					<div class="inputForm">
+						<label class="registraitonLabel">パスワード</label>
+						<input type="password" placeholder="password" th:field="*{password}">
+					</div>
+					<button class="loginButton" type="submit">ログイン</button>
+					<a class="toRegistration" th:href="@{/registration}">新規登録はこちら</a>
+					<div th:if="${errorMessage}" class="errorMessage">
+					    <p th:text="${errorMessage}"></p>
+					</div>
+				</form>
+			</div>
+			<footer></footer>
+		</div>
+	</body>
+</html>

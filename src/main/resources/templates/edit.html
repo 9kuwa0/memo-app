@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<meta name="_csrf" th:content="${_csrf.token}"/>
+		<meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+		<link rel="stylesheet" href="/css/memo.css">
+		<link rel="stylesheet" href="/css/pc.css">
+		<link rel="stylesheet" href="/css/sp.css">
+		<title>edit</title>
+	</head>
+	<body>
+		<div class="wrapper">
+			<header th:replace="~{layout/header :: header}"></header>
+			<main class="main">
+				<div th:replace="~{layout/sidebar :: sidebar}"></div>
+				<div class="mainContent">
+					<div class="contentHead">
+						<h1 class="mainTitle">編集</h1>
+					</div>
+					<form class="createForm" th:object="${note}" th:action="@{/edit/{id}(id=${note.id})}" method="post">
+						<div class="createTitle">
+							<label class="createLabel">タイトル</label>
+							<input class="inputTitle" type="text" th:field="*{title}">
+							<p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error"></p>
+						</div>
+						<div class="createText">
+							<label class="createLabel">本文</label>
+							<textarea class="inputText" placeholder="テキスト" th:field="*{content}"></textarea>
+							<p th:if="${#fields.hasErrors('content')}" th:errors="*{content}" class="error"></p>
+						</div>
+						<div class="createCategory">
+							<label class="createLabel">カテゴリ</label>
+							<select class="selectCategory" th:field="*{categoryId}">
+								<option value="">選択してください</option>
+								<option th:each="category: ${categories}" th:if="${category.id !=1}" th:value="${category.id}" th:text="${category.name}"></option>
+							</select>
+							<p th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}" class="error"></p>
+						</div>
+						<button class="editButton" type="submit" th:data-id="${note.id}">更新</button>
+					</form>
+				</div>
+			</main>
+		</div>
+	</body>
+</html>
